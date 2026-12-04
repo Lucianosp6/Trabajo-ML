@@ -409,6 +409,13 @@ Cada fila corresponde a una corrida distinta. Informamos las cifras con cuatro d
 
 En la carpeta `Entrega/` reunimos los códigos, las configuraciones, los datos y los resultados que produjeron las cifras de la presentación final. Los originales permanecen en nuestras carpetas de trabajo. Mantuvimos los nombres de las carpetas porque los scripts se refieren entre sí con rutas relativas.
 
+**Versión comprimida.** Para el envío dividimos `entrega_final/` en `entrega_final_1.zip` y `entrega_final_2.zip`, y `archive/` en `archive_1.zip` y `archive_2.zip`, cada uno de menos de 25 MB. Al descomprimir cada par se recupera la carpeta con su estructura original. Por tamaño, los zip de `entrega_final/` no incluyen:
+
+- los 47 archivos originales del DTPM en `data/raw/dtpm/` (402 MB), que `python3 -m src.ingest` vuelve a descargar y que se pueden contrastar con la huella SHA-256 registrada en `reports/manifest_dtpm.csv`;
+- los parquet intermedios de `data/processed/` (un archivo por mes, `base_analitica_U3.parquet` y `wf/`), que regeneran `src.paraderos`, `src.features` y `src.walkforward`.
+
+Sí incluyen los resultados (CSV, JSON y figuras), los modelos de `models/` y `data/processed/test2025_pred.parquet`, que usa el prototipo de Streamlit. Con ellos se pueden revisar todas las cifras y abrir el tablero; para ejecutar de nuevo el flujo completo de DTPM hay que descargar los datos con los comandos indicados más abajo.
+
 
 | Carpeta o archivo          | Contenido                                                                                                                                                                                                                  |
 | ---------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
